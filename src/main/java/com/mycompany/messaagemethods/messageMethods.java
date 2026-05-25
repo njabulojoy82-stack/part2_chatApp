@@ -4,6 +4,8 @@
  */
 package com.mycompany.messaagemethods;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.Random;
 
@@ -22,6 +24,8 @@ public class messageMethods {
     int sentCount = 0;
     int storedCount = 0;
     int disregardCount = 0;
+    private String recipient;
+    private String message;
 
     public boolean checkMessageID(String message) {
         return message.length() <= 250;
@@ -147,10 +151,17 @@ public class messageMethods {
             System.out.println("Message: " + sentMessages[i]);
             System.out.println();
         }
-    }
-}            
-   
- 
-       
-    
 
+        try (FileWriter writer = new FileWriter("messages.json", true)) {
+
+            writer.write("{");
+            String messageID = null;
+            writer.write("\"MessageID\":\"" + messageID + "\",");
+            writer.write("\"Recipient\":\"" + recipient + "\",");
+            writer.write("\"Message\":\"" + message + "\"");
+            writer.write("}\n");
+        } catch (IOException e) {
+            System.out.println("Error storing message.");
+        }
+    }
+}
